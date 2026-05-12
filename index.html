@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AireCaribean | Investigación y Perspectivas del Cambio Climático en Colombia</title>
+    <meta name="description" content="Plataforma educativa dedicada al análisis del impacto ambiental en los ecosistemas colombianos. Información científica y recursos sobre sostenibilidad.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AireCaribean: Cambio Climático en Colombia">
+    <meta property="og:description" content="Explora el impacto ambiental en Colombia a través de un enfoque editorial y científico.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Favicon Inline -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+
+    <style>
+        :root {
+            --primary: #1a3a34; /* Verde bosque profundo */
+            --secondary: #c2956e; /* Tono tierra/arena */
+            --accent: #2e5a51;
+            --text-main: #1f1f1f;
+            --text-light: #575757;
+            --bg-light: #fdfdfb;
+            --bg-card: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --border: #e0e0e0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #d1d1d1;
+                --secondary: #c2956e;
+                --bg-light: #121212;
+                --bg-card: #1e1e1e;
+                --text-main: #f5f5f5;
+                --text-light: #b0b0b0;
+                --border: #333333;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* --- Loader --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--secondary);
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: var(--bg-light);
+            padding: 12px 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1596434449200-984489be4327?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            z-index: -1;
+            transform: scale(1.1);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 35px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            padding: 15px 40px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .btn-cta:hover {
+            background: #a87f5d;
+            transform: translateY(-2px);
+        }
+
+        /* --- Sections Layout --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 0 auto;
+        }
+
+        /* --- Context Section --- */
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .context-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        /* --- Grid Articles --- */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .card-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        /* --- Timeline --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            width: 50%;
+            position: relative;
+            padding: 20px 40px;
+        }
+
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* --- Stats --- */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: var(--primary);
+            color: white;
+            padding: 60px 5%;
+            border-radius: 12px;
+        }
+
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: 700; display: block; }
+        .stat-label { font-size: 0.9rem; text-transform: uppercase; opacity: 0.8; }
+
+        /* --- FAQ Accordion --- */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 20px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-light);
+        }
+
+        /* --- Gallery --- */
+        .gallery-masonry {
+            columns: 3 250px;
+            column-gap: 20px;
+        }
+
+        .gallery-masonry img {
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            filter: grayscale(20%);
+            transition: var(--transition);
+        }
+
+        .gallery-masonry img:hover {
+            filter: grayscale(0%);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-legal {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 40px;
+        }
+
+        /* --- Back to Top --- */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border: none;
+        }
+
+        #backToTop.show { opacity: 1; visibility: visible; }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .context-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 0; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 30px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            header { background: var(--bg-light); }
+            nav { display: none; } /* En producción se añadiría menú hamburguesa */
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <header id="navbar">
+        <a href="#" class="logo">AireCaribean</a>
+        <nav>
+            <ul>
+                <li><a href="#investigacion">Investigación</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+                <li><a href="#educacion">Educación</a></li>
+                <li><a href="#faq">Preguntas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <button id="backToTop">↑</button>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-content">
+                <h1>El Mañana de Nuestros Ecosistemas</h1>
+                <p>Análisis riguroso y perspectivas educativas sobre la crisis climática en el territorio colombiano.</p>
+                <a href="#investigacion" class="btn-cta">Explorar investigaciones</a>
+            </div>
+        </section>
+
+        <!-- Context Section -->
+        <section id="investigacion" class="reveal">
+            <div class="context-grid">
+                <div class="context-text">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>Contexto Global y Local</h2>
+                        <div class="divider" style="margin: 0;"></div>
+                    </div>
+                    <p>El cambio climático representa una alteración a largo plazo de las temperaturas y los patrones climáticos. En Colombia, un país megadiverso, este fenómeno no solo es una estadística, es una realidad latente en nuestros glaciares, costas y selvas.</p>
+                    <p>Desde el fenómeno de El Niño hasta la erosión costera en el Caribe, la variabilidad climática exige una ciudadanía informada y preparada para la transición hacia modelos de vida más resilientes.</p>
+                </div>
+                <div class="context-img">
+                    <img src="https://images.unsplash.com/photo-1590604152159-0f73809e519c?auto=format&fit=crop&q=80&w=800" alt="Páramo colombiano con frailejones" style="width:100%; border-radius:12px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section>
+            <div class="stats-container reveal">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="30">0</span>
+                    <span class="stat-label">% Pérdida Glaciares</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="52">0</span>
+                    <span class="stat-label">% Territorio Boscoso</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="150">0</span>
+                    <span class="stat-label">Especies Amenazadas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Articles -->
+        <section id="impacto">
+            <div class="section-title reveal">
+                <h2>Impacto Regional</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="articles-grid">
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1541434968-3f9f302a2936?auto=format&fit=crop&q=80&w=800')"></div>
+                    <div class="card-content">
+                        <span class="card-category">Alta Montaña</span>
+                        <h3>Los Centinelas de Agua</h3>
+                        <p>Análisis de los páramos colombianos y su rol crítico en la regulación hídrica frente al calentamiento.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544039433-e029d2f62846?auto=format&fit=crop&q=80&w=800')"></div>
+                    <div class="card-content">
+                        <span class="card-category">Amazonía</span>
+                        <h3>El Pulmón bajo Presión</h3>
+                        <p>Información detallada sobre la deforestación y los ciclos de lluvia en la cuenca amazónica.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1506466010722-395aa2bef877?auto=format&fit=crop&q=80&w=800')"></div>
+                    <div class="card-content">
+                        <span class="card-category">Costas</span>
+                        <h3>El Ascenso del Nivel del Mar</h3>
+                        <p>Cómo las comunidades costeras de Cartagena y Santa Marta enfrentan la erosión de sus litorales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="reveal">
+            <div class="section-title">
+                <h2>Hitos Ambientales</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">2015</div>
+                    <p>Colombia se suscribe al Acuerdo de París, comprometiéndose a reducir emisiones.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">2018</div>
+                    <p>Ley de Cambio Climático: Se establecen las bases para la gestión del cambio climático en el país.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-date">2021</div>
+                    <p>Meta de neutralidad de carbono para 2050 presentada en la COP26.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="educacion" style="background-color: var(--primary); color: white;">
+            <div class="section-title reveal">
+                <h2 style="color: white;">Acción Ciudadana</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="context-grid">
+                <div class="context-img reveal">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800" alt="Reciclaje y sostenibilidad" style="width:100%; border-radius:12px;">
+                </div>
+                <div class="context-text reveal">
+                    <h3 style="margin-bottom: 20px;">Prácticas de Consumo Responsable</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 15px;">• Priorizar productos locales para reducir la huella de carbono por transporte.</li>
+                        <li style="margin-bottom: 15px;">• Optimizar el uso del agua en zonas urbanas mediante sistemas de recolección.</li>
+                        <li style="margin-bottom: 15px;">• Transición hacia sistemas de transporte de baja emisión.</li>
+                        <li style="margin-bottom: 15px;">• Participación en procesos de veeduría ambiental local.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="reveal">
+            <div class="section-title">
+                <h2>Patrimonio Natural</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="gallery-masonry">
+                <img src="https://images.unsplash.com/photo-1544039433-e029d2f62846?auto=format&fit=crop&q=80&w=600" alt="Selva colombiana" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1596434449200-984489be4327?auto=format&fit=crop&q=80&w=600" alt="Montañas de los Andes" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1590604152159-0f73809e519c?auto=format&fit=crop&q=80&w=600" alt="Páramo" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1506466010722-395aa2bef877?auto=format&fit=crop&q=80&w=600" alt="Río tropical" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&q=80&w=600" alt="Costa caribe" loading="lazy">
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="reveal">
+            <div class="section-title">
+                <h2>Preguntas Frecuentes</h2>
+                <div class="divider"></div>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Qué es el efecto invernadero? <span>+</span></button>
+                    <div class="faq-content">
+                        <p style="padding-bottom: 20px;">Es un fenómeno natural donde gases en la atmósfera retienen parte de la energía que el suelo emite al ser calentado por la radiación solar. La actividad humana ha aumentado estas concentraciones, intensificando el calor.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Cómo afecta a la biodiversidad en Colombia? <span>+</span></button>
+                    <div class="faq-content">
+                        <p style="padding-bottom: 20px;">Altera los ciclos de reproducción, obliga a especies a migrar a pisos térmicos más altos y modifica los períodos de floración, rompiendo el equilibrio de los ecosistemas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">¿Qué es la adaptación climática? <span>+</span></button>
+                    <div class="faq-content">
+                        <p style="padding-bottom: 20px;">Es el ajuste de los sistemas naturales o humanos en respuesta a estímulos climáticos reales o esperados, con el fin de moderar el daño o aprovechar oportunidades beneficiosas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="logo">AireCaribean</a>
+                <p style="margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                    Un compromiso con la divulgación científica y la preservación ambiental en el territorio nacional.
+                </p>
+            </div>
+            <div>
+                <h4>Explorar</h4>
+                <ul style="list-style: none; margin-top: 20px; font-size: 0.9rem;">
+                    <li><a href="#investigacion" style="color: var(--text-light); text-decoration: none;">Investigación</a></li>
+                    <li><a href="#impacto" style="color: var(--text-light); text-decoration: none;">Impactos</a></li>
+                    <li><a href="#educacion" style="color: var(--text-light); text-decoration: none;">Recursos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <p style="margin-top: 20px; color: var(--text-light); font-size: 0.9rem;">
+                    info@airecaribean.org<br>
+                    Bogotá, Colombia
+                </p>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>&copy; 2026 AireCaribean. Todos los derechos reservados.</p>
+            <p style="margin: 10px 0;">
+                <a href="#" style="color: var(--text-light);">Política de Privacidad</a> | 
+                <a href="#" style="color: var(--text-light);">Aviso Legal</a>
+            </p>
+            <p>Este sitio web tiene un propósito exclusivamente informativo y educativo. Los datos presentados corresponden a investigaciones ambientales públicas.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Loader ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        });
+
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Parallax Effect ---
+        window.addEventListener('scroll', () => {
+            const heroBg = document.getElementById('heroBg');
+            let offset = window.pageYOffset;
+            heroBg.style.transform = `translateY(${offset * 0.5}px) scale(1.1)`;
+        });
+
+        // --- Stats Counter ---
+        const stats = document.querySelectorAll('.stat-number');
+        const observerOptions = { threshold: 0.5 };
+
+        const statsObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    let count = 0;
+                    const updateCount = () => {
+                        const increment = target / 50;
+                        if (count < target) {
+                            count += increment;
+                            entry.target.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 30);
+                        } else {
+                            entry.target.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        stats.forEach(stat => statsObserver.observe(stat));
+
+        // --- Reveal on Scroll ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- FAQ Accordion ---
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const content = trigger.nextElementSibling;
+                const isOpen = content.style.maxHeight;
+
+                // Close others
+                document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
+                document.querySelectorAll('.faq-trigger span').forEach(s => s.innerText = '+');
+
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    trigger.querySelector('span').innerText = '-';
+                }
+            });
+        });
+
+        // --- Back to Top ---
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
